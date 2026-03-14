@@ -1,0 +1,127 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+
+<div class="card">
+    <style>
+                .chat-hint {
+            font-size: 1rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .chat-form {
+            margin: 30px 0;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-group input[type="text"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 18px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            background: #f9fbff;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input[type="text"]:focus {
+            border-color: var(--highlight);
+            box-shadow: 0 0 0 4px rgba(0, 208, 255, 0.2);
+        }
+
+        .send-btn {
+            padding: 18px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--accent), var(--highlight));
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(0, 208, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 208, 255, 0.4);
+            background: linear-gradient(135deg, var(--highlight), var(--accent));
+        }
+
+        .answer-box {
+            background: linear-gradient(135deg, #f0f8ff, #f9fbff);
+            border-left: 6px solid var(--highlight);
+            padding: 25px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .answer-box p {
+            margin: 0;
+            white-space: pre-line;
+        }
+
+        @media (max-width: 768px) {
+            .input-group {
+                flex-direction: column;
+            }
+
+            .input-group input[type="text"] {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .send-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .chat-hint {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+    <div class="card-header">
+        <h3><i class="fas fa-comments"></i> Ask Questions About the Document</h3>
+        <span class="chat-hint">Powered by Gemini • Ask anything about the uploaded document</span>
+    </div>
+
+    <form method="POST" class="chat-form">
+        {% csrf_token %}
+        <div class="input-group">
+            <input type="text" name="question" placeholder="Type your question here..." required autocomplete="off">
+            <button type="submit" class="send-btn">
+                <i class="fas fa-paper-plane"></i> Ask Gemini
+            </button>
+        </div>
+    </form>
+
+    {% if answer %}
+        <hr class="divider">
+
+        <div class="section">
+            <h4><i class="fas fa-robot"></i> Gemini's Answer</h4>
+            <div class="answer-box">
+                <p>{{ answer|linebreaks }}</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+
+{% endblock %}

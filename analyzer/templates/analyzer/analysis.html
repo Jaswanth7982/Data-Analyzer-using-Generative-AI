@@ -1,0 +1,33 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-file-search"></i> Document Analysis</h3>
+        <span class="doc-type-badge">{{ doc.doc_type }}</span>
+    </div>
+
+    <div class="section">
+        <h4><i class="fas fa-tag"></i> Document Type</h4>
+        <p class="highlight-text">{{ doc.doc_type }}</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+        <h4><i class="fas fa-lightbulb"></i> Summary & Key Insights</h4>
+        <div class="summary-box">
+            <p>{{ doc.summary|linebreaks }}</p>
+        </div>
+    </div>
+
+    <div class="action-section">
+        <a href="/chat/{{ doc.id }}/">
+            <button class="primary-btn">
+                <i class="fas fa-comments"></i> Ask Questions About This Document
+            </button>
+        </a>
+    </div>
+</div>
+
+{% endblock %}
